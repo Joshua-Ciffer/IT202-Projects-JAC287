@@ -5,20 +5,23 @@
     <link rel="stylesheet" href="project1.css">
 </head>
 <body>
-    <form id="loginForm">
+    <form id="login">
         <h2>Luxe Living Login</h2>
         First Name*:
         <input type="text" id="firstName" name="firstName">
         Last Name*:
         <input type="text" id="lastName" name="lastName">
 		Password*:
-        <input type="password" id="password" name="password">
+		<div class="passwordField">
+			<input type="password" id="password" name="password">
+			<span id="passwordVisibility" onclick="passwordVisibility()">👁️</span>
+		</div>
 		Designer ID*:
-        <input type="text" id="designerId" name="designerId">
-		Phone Number*:</label>
+        <input type="text" id="ID" name="ID">
+		Phone Number*:
         <input type="text" id="phone" name="phone">
 		Request Email Confirmation:
-		<input type="checkbox" id="emailConfirm" name="emailConfirm"> 
+		<input type="checkbox" id="emailConfirm" name="emailConfirm"><br> 
 		Email:
         <input type="text" id="email" name="email">
 		Transaction Type*:
@@ -34,5 +37,6 @@
         <input type="reset" value="Reset">
 		*REQUIRED
     </form>
+	<script src="project1.js"></script>
 </body>
 </html>
