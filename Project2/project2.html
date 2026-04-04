@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Joshua Ciffer Project 2 -->
+<head>
+    <title>Luxe Living Login</title>
+    <link rel="stylesheet" href="project2.css">
+</head>
+<body>
+    <form id="login">
+        <strong>
+		<h1>Luxe Living Login</h1>
+		<h3>
+        First Name (REQUIRED):
+        <input type="text" id="firstName" name="firstName">
+        Last Name (REQUIRED):
+        <input type="text" id="lastName" name="lastName">
+		Password (REQUIRED):
+		<div class="passwordField">
+			<input type="password" id="password" name="password">
+			<span id="passwordVisibility" onclick="passwordVisibility()">&#x1F441;</span>
+		</div>
+		Designer ID (REQUIRED):
+        <input type="text" id="ID" name="ID">
+		Phone Number (REQUIRED):
+        <input type="text" id="phone" name="phone">
+		Request Email Confirmation:
+		<input type="checkbox" id="emailConfirm" name="emailConfirm" onclick="emailVisibility()"><br> 
+		<label id="emailLabel" for="email">Email:</label>
+		<input type="text" id="email" name="email">
+		Transaction Type (REQUIRED):
+        <select id="transaction" name="transaction">
+            <option value="search">Search Designer Account</option>
+            <option value="book">Book Design Project</option>
+            <option value="cancel">Cancel Design Project</option>
+            <option value="design">Design Services Specs</option>
+            <option value="request">Request Additional Design Specs</option>
+            <option value="create">Create New Client Account</option>
+        </select>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+		</strong>
+    </form>
+	<script src="project2.js"></script>
+</body>
+</html>

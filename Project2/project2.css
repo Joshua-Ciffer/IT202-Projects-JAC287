@@ -1,0 +1,51 @@
+/* Joshua Ciffer Project 2 */
+body {
+    background-image: url('project2Background.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+input[type="text"], input[type="password"], select {
+    width: 100%;
+    padding: 5px;
+    margin-top: 2px;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+input[type="submit"], input[type="reset"] {
+    width: 50%;
+    padding: 5px;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+	color: white;
+}
+
+input[type="submit"] {
+    background-color: green;
+}
+
+input[type="reset"] {
+    background-color: red;
+    float: right;
+}
+
+.passwordField {
+    position: relative;
+}
+
+.passwordField #passwordVisibility {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+}
