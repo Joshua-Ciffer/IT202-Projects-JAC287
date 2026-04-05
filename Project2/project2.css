@@ -22,7 +22,7 @@ input[type="text"], input[type="password"], select {
     box-sizing: border-box;
 }
 
-input[type="submit"], input[type="reset"] {
+input[type="submit"], input[type="reset"], input[type="button"] {
     width: 50%;
     padding: 5px;
     margin-top: 10px;
@@ -35,7 +35,7 @@ input[type="submit"] {
     background-color: green;
 }
 
-input[type="reset"] {
+input[type="reset"], input[type="button"] {
     background-color: red;
     float: right;
 }
