@@ -24,10 +24,10 @@ if (isset($_POST['checkMeeting'])) {
             </script>";
         } else {
             echo "<script>
-                if (confirm('Design specs exist for this client. Would you like to reschedule instead? Press OK to reschedule, press CANCEL to abort.')) {
+                if (confirm('Design specs exist for this client. Press OK to RESCHEDULE the meeting, or press CANCEL to CANCEL the meeting.')) {
                     window.location.href = 'project2reschedule.php?mID=$meetingID';
                 } else {
-                    alert('Cancellation aborted by user.');
+                    window.location.href = 'project2cancel.php?confirmDelete=$meetingID&cID=$clientID&dID=$designerID';
                 }
             </script>";
         }
@@ -36,14 +36,14 @@ if (isset($_POST['checkMeeting'])) {
     }
 }
 if (isset($_GET['confirmDelete'])) {
-    $mID = $_GET['confirmDelete'];
-    $cID = $_GET['cID'];
-    $dID = $_GET['dID'];
+    $mID = mysqli_real_escape_string($db, $_GET['confirmDelete']);
+    $cID = mysqli_real_escape_string($db, $_GET['cID']);
+    $dID = mysqli_real_escape_string($db, $_GET['dID']);
     $deleteQuery = "DELETE FROM DesignServices WHERE serviceID = '$mID'";
     if (mysqli_query($db, $deleteQuery)) {
         echo "<script>
-            alert('Meeting Cancelled. Designer ID: $dID - Client ID: $cID - Meeting ID: $mID');
-            window.location.href = 'project2menu.php';
+            alert('Meeting Cancelled. Designer ID: $dID Client ID: $cID Meeting ID: $mID');
+            window.location.href = 'project2cancel.php';
         </script>";
     }
 }

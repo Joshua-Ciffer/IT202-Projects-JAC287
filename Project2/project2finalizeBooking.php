@@ -11,7 +11,7 @@ $clientID = $_SESSION['bookingClientId'];
 if (isset($_POST['submitBooking'])) {
     $date = mysqli_real_escape_string($db, $_POST['meetingDate']);
     $time = mysqli_real_escape_string($db, $_POST['meetingTime']);
-    $meetingID = rand(300, 399); 
+    $meetingID = rand(400, 499); 
     $sql = "INSERT INTO DesignServices (serviceID, clientID, designerID, meetingDate, meetingTime) 
             VALUES ('$meetingID', '$clientID', '$designerID', '$date', '$time')";
     if (mysqli_query($db, $sql)) {
