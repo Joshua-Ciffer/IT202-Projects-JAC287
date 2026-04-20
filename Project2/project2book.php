@@ -9,7 +9,9 @@ if (!isset($_SESSION['designerID'])) {
 $designerID = $_SESSION['designerID'];
 if (isset($_POST['verifyClient'])) {
     $clientID = mysqli_real_escape_string($db, $_POST['clientID']);
-    $query = "SELECT * FROM Clients WHERE clientID = '$clientID'";
+    $fName = mysqli_real_escape_string($db, $_POST['fName']);
+    $lName = mysqli_real_escape_string($db, $_POST['lName']);
+    $query = "SELECT * FROM Clients WHERE clientID = '$clientID' AND firstName = '$fName' AND lastName = '$lName'";
     $result = mysqli_query($db, $query);
     if (mysqli_num_rows($result) > 0) {
         $_SESSION['bookingClientId'] = $clientID;
@@ -17,7 +19,7 @@ if (isset($_POST['verifyClient'])) {
         exit();
     } else {
         echo "<script>
-            if (confirm('Client ID $clientID does not exist in the database. Click OK to re-enter data. Click CANCEL to create a new client account.')) {
+            if (confirm('Client $fName $lName (ID: $clientID) does not exist in the database. Click OK to re-enter data. Click CANCEL to create a new client account.')) {
                 window.location.href = 'project2book.php';
             } else {
                 window.location.href = 'project2create.php';
@@ -54,11 +56,14 @@ include('project2navbar.php');
     <div class="formBox">
         <h2>Verify Client for Booking</h2>
         <form action="project2book.php" method="POST">
-            <p>Please enter the Client ID to verify their account before booking a meeting.</p>
-            <label>Client ID:</label>
-            <input type="text" name="clientID" required placeholder="e.g. 201">
-            <input type="submit" name="verifyClient" value="Check Client">
-            <input type="reset" value="Clear">
+            <p>Please enter the client details exactly as they appear in their account.</p>
+            <label for="fName">Client First Name:</label>
+            <input type="text" name="fName" id="fName" required placeholder="First Name"><br><br>
+            <label for="lName">Client Last Name:</label>
+            <input type="text" name="lName" id="lName" required placeholder="Last Name"><br><br>
+            <label for="clientID">Client ID:</label>
+            <input type="text" name="clientID" id="clientID" required placeholder="e.g. 201">
+            <input type="submit" name="verifyClient" value="Verify Client">
         </form>
 		<br>
 		<a href="project2menu.php">Return to Menu</a>

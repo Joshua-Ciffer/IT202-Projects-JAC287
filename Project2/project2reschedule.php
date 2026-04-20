@@ -19,8 +19,8 @@ if (isset($_POST['submitReschedule'])) {
     $updateQuery = "UPDATE DesignServices SET meetingDate = '$newDate', meetingTime = '$newTime' WHERE serviceID = '$meetingID'";
     if (mysqli_query($db, $updateQuery)) {
         echo "<script>
-            alert('Meeting Rescheduled! Designer ID: $dID - Client ID: $cID - Meeting ID: $meetingID - New Appointment: $newDate at $newTime');
-            window.location.href = 'project2menu.php';
+            alert('Meeting Rescheduled! Designer ID: $dID Client ID: $cID Meeting ID: $meetingID New Appointment: $newDate at $newTime');
+            window.location.href = 'project2cancel.php';
         </script>";
         exit();
     }

@@ -11,8 +11,8 @@ $query = "SELECT
             d.firstName AS dFirst, d.lastName AS dLast, d.designerID, d.phone AS dPhone, d.email AS dEmail,
             c.firstName AS cFirst, c.lastName AS cLast, c.clientID,
             ci.streetNumber, ci.streetName, ci.city, ci.state, ci.zip, ci.phone AS cPhone,
-            ds.meetingDate, ds.meetingTime,
-            sp.serviceType, sp.cost
+            ds.serviceID AS meetingID, ds.meetingDate, ds.meetingTime,
+            sp.specID, sp.serviceType, sp.cost
           FROM Designers d
           JOIN DesignServices ds ON d.designerID = ds.designerID
           JOIN Clients c ON ds.clientID = c.clientID
@@ -54,40 +54,42 @@ include('project2navbar.php');
 <body>
     <h1>Designer Search Results</h1>
     <?php if (mysqli_num_rows($result) > 0): ?>
-        <table>
-            <tr>
-                <th>Designer Name & Email</th>
-                <th>Client Name & ID</th>
-                <th>Address & Phone #</th>
-                <th>Meeting Info</th>
-                <th>Service & Cost</th>
-            </tr>
-            <?php while($row = mysqli_fetch_assoc($result)): ?>
-                <tr>
-                    <td>
-						<?php echo $row['dFirst'] . " " . $row['dLast']; ?><br>
-						<small><?php echo $row['dEmail']; ?></small>
-					</td>
-                    <td>
-						<?php echo $row['cFirst'] . " " . $row['cLast']; ?><br>
-						ID: <?php echo $row['clientID']; ?>
-					</td>
-                    <td>
-						<?php echo $row['streetNumber'] . " " . $row['streetName']; ?><br>
-						<?php echo $row['city'] . ", " . $row['state'] . " " . $row['zip']; ?><br>
-						<?php echo $row['cPhone']; ?>
-					</td>
-                    <td>
-						Date: <?php echo $row['meetingDate']; ?><br>
-						Time: <?php echo $row['meetingTime']; ?>
-					</td>
-                    <td>
-						<?php echo $row['serviceType']; ?><br>
-						<strong>$<?php echo number_format($row['cost'], 2); ?></strong>
-					</td>
-                </tr>
-            <?php endwhile; ?>
-        </table>
+    <table>
+		<tr>
+        <th>Designer Info</th>
+        <th>Client Name & ID</th>
+        <th>Address & Phone #</th>
+        <th>Meeting Info</th>
+        <th>Service Specs</th> 
+		</tr>
+    <?php while($row = mysqli_fetch_assoc($result)): ?>
+        <tr>
+            <td>
+                <strong><?php echo $row['dFirst'] . " " . $row['dLast']; ?><br>
+                ID: <?php echo $row['designerID']; ?><br>
+                Phone: <?php echo $row['dPhone']; ?></strong>
+            </td>
+            <td>
+                <strong><?php echo $row['cFirst'] . " " . $row['cLast']; ?><br>
+                ID: <?php echo $row['clientID']; ?></strong>
+            </td>
+            <td>
+                <?php echo $row['streetNumber'] . " " . $row['streetName']; ?><br>
+                <?php echo $row['city'] . ", " . $row['state'] . " " . $row['zip']; ?><br>
+                <?php echo $row['cPhone']; ?>
+            </td>
+            <td>
+                <strong>Meeting ID: <?php echo $row['meetingID']; ?></strong><br>
+                Date: <?php echo $row['meetingDate']; ?><br>
+                Time: <?php echo $row['meetingTime']; ?>
+            </td>
+            <td>
+                <strong>Spec ID: <?php echo $row['specID']; ?></strong><br> Type: <?php echo $row['serviceType']; ?><br>
+                Cost: $<?php echo number_format($row['cost'], 2); ?>
+            </td>
+        </tr>
+    <?php endwhile; ?>
+	</table>
     <?php else: ?>
         <p style="background: white; padding: 10px;">No clients found for Designer ID: <?php echo $designerID; ?></p>
     <?php endif; ?>
