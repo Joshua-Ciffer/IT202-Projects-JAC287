@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Joshua Ciffer Project 3 -->
+<html>
+<head>
+    <title>Project 3</title>
+</head>
+<body>
+	<h2>Chat Application</h2>
+	<input type="text" id="username" placeholder="Enter username"><br><br>
+	<input type="password" id="password" placeholder="Enter password"><br><br>
+	<input type="text" id="recipient" placeholder="Enter recipient"><br><br>
+	<textarea id="message" placeholder="Enter message"></textarea><br><br>
+	<button onclick="sendMessage()">Send</button>
+	<hr>
+	<textarea id="chatBox" rows="15" cols="60" readonly></textarea>
+	<script>
+		function sendMessage() {
+			let data = new FormData();
+			data.append("username", document.getElementById("username").value);
+			data.append("password", document.getElementById("password").value);
+			data.append("message", document.getElementById("message").value);
+			data.append("recipient", document.getElementById("recipient").value);
+			fetch("project3sendMessage.php", {
+				method: "POST",
+				body: data
+			})
+			.then(res => res.text())
+			.then(res => {
+				document.getElementById("message").value = "";
+				loadMessages();
+			});
+		}
+		function loadMessage() {
+			let recipient = document.getElementById("recipient").value;
+			if (!recipient) {
+				return;
+			}
+			fetch("project3getMessage.php?recipient=" + recipient)
+			.then(res => res.json())
+			.then(data => {
+				let output = "";
+				data.forEach(msg => {
+					output += msg.username + ": " + msg.message + "\n";
+				});
+				document.getElementById("chatBox").value = output;
+			});
+		}
+		setInterval(loadMessage, 2000);  // Refresh every 2 seconds
+	</script>
+</body>
+</html>
