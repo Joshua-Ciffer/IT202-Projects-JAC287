@@ -2,10 +2,10 @@
 // Joshua Ciffer Project 3
 include "project3dbConnect.php";
 $username = $_POST['username'];
-$password = $_POST['password'];
+$password = $_POST['passwd'];
 $message = $_POST['message'];
 $recipient = $_POST['recipient'];
-$sql = "INSERT INTO Messages (username, password, message, recipient)
+$sql = "INSERT INTO Messages (username, passwd, message, recipient)
         VALUES ('$username', '$password', '$message', '$recipient')";
 if ($conn->query($sql) === TRUE) {
     echo "success";
