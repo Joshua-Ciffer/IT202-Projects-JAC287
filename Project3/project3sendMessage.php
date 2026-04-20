@@ -2,15 +2,15 @@
 // Joshua Ciffer Project 3
 include "project3dbConnect.php";
 $username = $_POST['username'];
-$password = $_POST['passwd'];
+$password = $_POST['password'];
 $message = $_POST['message'];
-$recipient = $_POST['recipient'];
-$sql = "INSERT INTO Messages (username, passwd, message, recipient)
-        VALUES ('$username', '$password', '$message', '$recipient')";
-if ($conn->query($sql) === TRUE) {
-    echo "success";
+$sql = "SELECT * FROM Messages WHERE username='$username' AND passwd='$password'";
+$result = $conn->query($sql);
+if ($result->num_rows > 0) {
+    $sql = "UPDATE Messages SET message='$message' WHERE username='$username' AND passwd='$password'";
+    $conn->query($sql);
 } else {
-    echo "error";
+    echo "Invalid login info.";
 }
 $conn->close();
 ?>

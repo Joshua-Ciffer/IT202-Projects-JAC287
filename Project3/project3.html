@@ -6,36 +6,36 @@
 </head>
 <body>
 	<h2>Chat Application</h2>
-	<input type="text" id="username" placeholder="Enter username"><br><br>
-	<input type="password" id="password" placeholder="Enter password"><br><br>
-	<input type="text" id="recipient" placeholder="Enter recipient"><br><br>
-	<textarea id="message" placeholder="Enter message"></textarea><br><br>
-	<button onclick="sendMessage()">Send</button>
+	<div id="userList"></div>
 	<hr>
-	<textarea id="chatBox" rows="15" cols="60" readonly></textarea>
+	<div style="float:left; width:45%;">
+		<strong>Enter your username & password to save a message.</strong>
+		<input type="text" id="username" placeholder="Enter username"><br><br>
+		<input type="password" id="password" placeholder="Enter password"><br><br>
+		<textarea id="message" placeholder="Enter message" onkeyup="updateMessage()"></textarea>
+	</div>
+	<div style="float:right; width:45%;">
+		<strong>Enter a username to view their saved message.</strong>
+		<input type="text" id="viewUser" placeholder="Enter username"><br><br>
+		<textarea id="chatBox" rows="15" cols="60" readonly></textarea>
+	</div>
 	<script>
-		function sendMessage() {
+		function updateMessage() {
 			let data = new FormData();
 			data.append("username", document.getElementById("username").value);
 			data.append("password", document.getElementById("password").value);
 			data.append("message", document.getElementById("message").value);
-			data.append("recipient", document.getElementById("recipient").value);
 			fetch("project3sendMessage.php", {
 				method: "POST",
 				body: data
-			})
-			.then(res => res.text())
-			.then(res => {
-				document.getElementById("message").value = "";
-				loadMessage();
 			});
 		}
 		function loadMessage() {
-			let recipient = document.getElementById("recipient").value;
-			if (!recipient) {
+			let user = document.getElementById("viewUser").value;
+			if (!user) {
 				return;
 			}
-			fetch("project3getMessage.php?recipient=" + recipient)
+			fetch("project3getMessage.php?username=" + user)
 			.then(res => res.json())
 			.then(data => {
 				let output = "";
@@ -45,7 +45,19 @@
 				document.getElementById("chatBox").value = output;
 			});
 		}
-		setInterval(loadMessage, 2000);  // Refresh every 2 seconds
+		function loadUsers() {
+			fetch("project3getUsers.php")
+			.then(res => res.json())
+			.then(data => {
+				let output = "Users: ";
+				data.forEach(user => {
+					output += user.username + " ";
+				});
+				document.getElementById("userList").innerText = output;
+			});
+		}
+		setInterval(loadMessage, 2000);
+		setInterval(loadUsers, 5000);
 	</script>
 </body>
 </html>
