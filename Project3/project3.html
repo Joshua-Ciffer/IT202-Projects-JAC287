@@ -9,15 +9,17 @@
 	<div id="userList"></div>
 	<hr>
 	<div style="float:left; width:45%;">
-		<strong>Enter your username & password to save a message.</strong>
+		<strong>Enter your username & password to save a message.</strong><br><br>
 		<input type="text" id="username" placeholder="Enter username"><br><br>
 		<input type="password" id="password" placeholder="Enter password"><br><br>
+		<strong>Your message:</strong><br>
 		<textarea id="message" placeholder="Enter message" onkeyup="updateMessage()"></textarea>
 	</div>
 	<div style="float:right; width:45%;">
-		<strong>Enter a username to view their saved message.</strong>
+		<strong>Enter a username to view their saved message.</strong><br><br>
 		<input type="text" id="viewUser" placeholder="Enter username"><br><br>
-		<textarea id="chatBox" rows="15" cols="60" readonly></textarea>
+		<strong>Their message:</strong><br>
+		<textarea id="chatBox" readonly></textarea>
 	</div>
 	<script>
 		function updateMessage() {
