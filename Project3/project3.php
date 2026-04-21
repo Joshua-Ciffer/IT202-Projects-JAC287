@@ -1,12 +1,15 @@
 <?php
 // Joshua Ciffer Project 3
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+include "project3dbConnect.php";
 $username = $password = $message = "";
 $errorMessage = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
     $message = $_POST['message'];
-    include "project3dbConnect.php";
     $sql = "SELECT * FROM Users WHERE username='$username' AND password='$password'";
     $result = $conn->query($sql);
     if ($result->num_rows == 0) {
