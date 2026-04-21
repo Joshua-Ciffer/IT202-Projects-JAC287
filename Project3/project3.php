@@ -10,6 +10,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
     $message = $_POST['message'];
+    if ($conn) {
+        echo "Database connected!<br>";
+    } else {
+        echo "Database connection failed!<br>";
+    }
     $sql = "SELECT * FROM Users WHERE username='$username' AND password='$password'";
     $result = $conn->query($sql);
     if ($result->num_rows == 0) {
