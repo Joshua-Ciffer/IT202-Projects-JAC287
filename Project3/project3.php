@@ -43,11 +43,7 @@ include "project3dbConnect.php";
             })
             .then(res => res.text())
             .then(text => {
-                if (text.trim() === "") {
-                    document.getElementById("statusMessage").innerText = "Invalid login credentials. Message not saved.";
-                } else {
-                    document.getElementById("statusMessage").innerText = text;
-                }
+                document.getElementById("statusMessage").innerText = text;
             })
             .catch(err => {
                 console.error("Error:", err);
