@@ -13,7 +13,7 @@ if ($result->num_rows > 0) {
     $sql = "UPDATE Messages SET message='$message' WHERE username='$username' AND passwd='$password'";
     $conn->query($sql);
 } else {
-    echo "Invalid login info.";
+    echo "Invalid login info, message not saved!";
 }
 $conn->close();
 ?>

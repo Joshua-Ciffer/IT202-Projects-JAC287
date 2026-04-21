@@ -16,7 +16,7 @@ include "project3dbConnect.php";
 	<div id="userList"></div>
 	<hr>
 	<div style="float:left; width:45%;">
-		<strong>Enter your username & password to save a message.</strong><br><br>
+		<strong>Enter your username & password to save a message:</strong><br><br>
 		<form method="POST" action="">
 			<input type="text" id="username" placeholder="Enter username"><br><br>
 			<input type="password" id="password" placeholder="Enter password"><br><br>
@@ -26,7 +26,7 @@ include "project3dbConnect.php";
 		<div id="statusMessage" style="color: red; margin-top: 10px;"></div>	
 	</div>
 	<div style="float:right; width:45%;">
-		<strong>Enter a username to view their saved message.</strong><br><br>
+		<strong>Enter a username to view their saved message:</strong><br><br>
 		<input type="text" id="viewUser" placeholder="Enter username"><br><br>
 		<strong>Their message:</strong><br>
 		<textarea id="chatBox" readonly></textarea>
@@ -59,7 +59,7 @@ include "project3dbConnect.php";
 			.then(data => {
 				let output = "";
 				data.forEach(msg => {
-					output += msg.username + ": " + msg.message + "\n";
+					output += msg.message + "\n";
 				});
 				document.getElementById("chatBox").value = output;
 			});
