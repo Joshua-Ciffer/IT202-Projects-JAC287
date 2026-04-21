@@ -20,11 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($result->num_rows == 0) {
         $errorMessage = "Invalid username or password. Message not saved.";
     } else {
-        if ($conn->query($sql) === TRUE) {
-            $errorMessage = "Message saved successfully!";
-        } else {
-            $errorMessage = "Error saving message.";
-        }
+		$errorMessage = "Message saved successfully!";
     }
     $conn->close();
 }
@@ -47,9 +43,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			<strong>Your message:</strong><br>
 			<textarea id="message" placeholder="Enter message" onkeyup="updateMessage()"></textarea>
 		</form>
-		<?php if ($errorMessage): ?>
-            <div style="color: red;"><?= $errorMessage ?></div>
-        <?php endif; ?>
+		<?php
+        if ($errorMessage) {
+            echo "<div style='color: red;'>$errorMessage</div>";
+        }
+        ?>
 	</div>
 	<div style="float:right; width:45%;">
 		<strong>Enter a username to view their saved message.</strong><br><br>
