@@ -3,27 +3,7 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
-$username = $password = $message = "";
-$errorMessage = "";
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    $message = $_POST['message'];
-	include "project3dbConnect.php";
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    } else {
-        echo "Database connected!<br>";
-    }
-    $sql = "SELECT * FROM Users WHERE username='$username' AND passwd='$password'";
-    $result = $conn->query($sql);
-    if ($result->num_rows == 0) {
-        $errorMessage = "Invalid username or password. Message not saved.";
-    } else {
-		$errorMessage = "Message saved successfully!";
-    }
-    $conn->close();
-}
+include "project3dbConnect.php";
 ?>
 <!DOCTYPE html>
 <!-- Joshua Ciffer Project 3 -->
@@ -43,11 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			<strong>Your message:</strong><br>
 			<textarea id="message" placeholder="Enter message" onkeyup="updateMessage()"></textarea>
 		</form>
-		<?php
-        if ($errorMessage) {
-            echo "<div style='color: red;'>$errorMessage</div>";
-        }
-        ?>
+		<div id="statusMessage" style="color: red; margin-top: 10px;"></div>	
 	</div>
 	<div style="float:right; width:45%;">
 		<strong>Enter a username to view their saved message.</strong><br><br>
@@ -62,9 +38,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			data.append("password", document.getElementById("password").value);
 			data.append("message", document.getElementById("message").value);
 			fetch("project3sendMessage.php", {
-				method: "POST",
-				body: data
-			});
+                method: "POST",
+                body: data
+            })
+            .then(res => res.text())
+            .then(text => {
+                if (text.trim() === "") {
+                    document.getElementById("statusMessage").innerText = "Invalid login credentials. Message not saved.";
+                } else {
+                    document.getElementById("statusMessage").innerText = text;
+                }
+            })
+            .catch(err => {
+                console.error("Error:", err);
+            });
 		}
 		function loadMessage() {
 			let user = document.getElementById("viewUser").value;
