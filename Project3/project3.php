@@ -37,19 +37,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	<hr>
 	<div style="float:left; width:45%;">
 		<strong>Enter your username & password to save a message.</strong><br><br>
-		<input type="text" id="username" placeholder="Enter username"><br><br>
-		<input type="password" id="password" placeholder="Enter password"><br><br>
-		<strong>Your message:</strong><br>
-		<textarea id="message" placeholder="Enter message" onkeyup="updateMessage()"></textarea>
+		<form method="POST" action="">
+			<input type="text" id="username" placeholder="Enter username"><br><br>
+			<input type="password" id="password" placeholder="Enter password"><br><br>
+			<strong>Your message:</strong><br>
+			<textarea id="message" placeholder="Enter message" onkeyup="updateMessage()"></textarea>
+		</form>
+		<?php if ($errorMessage): ?>
+            <div style="color: red;"><?= $errorMessage ?></div>
+        <?php endif; ?>
 	</div>
 	<div style="float:right; width:45%;">
 		<strong>Enter a username to view their saved message.</strong><br><br>
 		<input type="text" id="viewUser" placeholder="Enter username"><br><br>
 		<strong>Their message:</strong><br>
 		<textarea id="chatBox" readonly></textarea>
-		<?php if ($errorMessage): ?>
-            <div style="color: red;"><?= $errorMessage ?></div>
-        <?php endif; ?>
 	</div>
 	<script>
 		function updateMessage() {
