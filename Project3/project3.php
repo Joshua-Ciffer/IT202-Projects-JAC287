@@ -3,24 +3,23 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
-include "project3dbConnect.php";
 $username = $password = $message = "";
 $errorMessage = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
     $message = $_POST['message'];
-    if ($conn) {
-        echo "Database connected!<br>";
+	include "project3dbConnect.php";
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
     } else {
-        echo "Database connection failed!<br>";
+        echo "Database connected!<br>";
     }
-    $sql = "SELECT * FROM Users WHERE username='$username' AND password='$password'";
+    $sql = "SELECT * FROM Users WHERE username='$username' AND passwd='$password'";
     $result = $conn->query($sql);
     if ($result->num_rows == 0) {
         $errorMessage = "Invalid username or password. Message not saved.";
     } else {
-        $sql = "INSERT INTO Messages (username, password, message) VALUES ('$username', '$password', '$message')";
         if ($conn->query($sql) === TRUE) {
             $errorMessage = "Message saved successfully!";
         } else {
