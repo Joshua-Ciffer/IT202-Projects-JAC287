@@ -1,3 +1,27 @@
+<?php
+// Joshua Ciffer Project 3
+$username = $password = $message = "";
+$errorMessage = "";
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+    $message = $_POST['message'];
+    include "project3dbConnect.php";
+    $sql = "SELECT * FROM Users WHERE username='$username' AND password='$password'";
+    $result = $conn->query($sql);
+    if ($result->num_rows == 0) {
+        $errorMessage = "Invalid username or password. Message not saved.";
+    } else {
+        $sql = "INSERT INTO Messages (username, password, message) VALUES ('$username', '$password', '$message')";
+        if ($conn->query($sql) === TRUE) {
+            $errorMessage = "Message saved successfully!";
+        } else {
+            $errorMessage = "Error saving message.";
+        }
+    }
+    $conn->close();
+}
+?>
 <!DOCTYPE html>
 <!-- Joshua Ciffer Project 3 -->
 <html>
@@ -20,6 +44,9 @@
 		<input type="text" id="viewUser" placeholder="Enter username"><br><br>
 		<strong>Their message:</strong><br>
 		<textarea id="chatBox" readonly></textarea>
+		<?php if ($errorMessage): ?>
+            <div style="color: red;"><?= $errorMessage ?></div>
+        <?php endif; ?>
 	</div>
 	<script>
 		function updateMessage() {
